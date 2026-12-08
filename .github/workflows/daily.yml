@@ -18,7 +18,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90   # a registry sweep with many Workday boards takes a while
+    timeout-minutes: 150   # a registry sweep with many Workday boards takes a while
     # Do nothing in a copy that has not been set up yet (no JOBSCOUT_PROFILE secret).
     env:
       CONFIGURED: ${{ secrets.JOBSCOUT_PROFILE != '' }}
@@ -68,7 +68,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: python -m jobscout run
+        run: python -u -m jobscout run
 
       - name: Save state
         if: always() && env.CONFIGURED == 'true'
