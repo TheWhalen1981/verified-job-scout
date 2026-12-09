@@ -5,7 +5,7 @@ name: daily shortlist
 
 on:
   schedule:
-    - cron: "0 15 * * *"   # 15:00 UTC = 7 or 8 AM Pacific. Change to suit your time zone.
+        - cron: "17 15 * * *"   # 7:17 AM Pacific (8:17 AM during daylight saving time)
   workflow_dispatch: {}
 
 permissions:
