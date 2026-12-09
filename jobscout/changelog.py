@@ -52,8 +52,12 @@ class ChangeLog:
             if p.exists():
                 for line in p.read_text(encoding="utf-8").splitlines():
                     if line.strip():
-                        b = json.loads(line)
-                        snap[b["board"]] = b
+                        try:
+                            b = json.loads(line)
+                            snap[b["board"]] = b
+                        except (json.JSONDecodeError, KeyError):
+                            continue  # skip a broken line instead of crashing
+
             self.snaps[ats] = snap
         return self.snaps[ats]
 
