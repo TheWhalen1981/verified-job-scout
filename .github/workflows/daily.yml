@@ -43,6 +43,11 @@ jobs:
           key: jobscout-state-${{ github.run_id }}
           restore-keys: jobscout-state-
 
+      - name: Clear stale sweep lock
+        if: env.CONFIGURED == 'true'
+        run: rm -f state/sweep.lock
+
+
       - name: Write config and profile from secrets
         if: env.CONFIGURED == 'true'
         env:
